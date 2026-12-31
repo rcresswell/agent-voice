@@ -6,35 +6,70 @@ Agent Voice is a [single Markdown file](SKILL.md) that tells an AI assistant how
 
 > Reading takes effort. So does figuring out what a short answer left unsaid. Spend words where they save the person work or make the exchange worth having.
 
-## What it sounds like
+## Before and after
 
-**“I need a line under the hours field. People keep copying the schedule even when they stayed late.”**
+We ran the same fictional conversation about organizing volunteers in two fresh Claude Opus 5.6 sessions. “Before” used the model without Agent Voice. “After” included the skill in its instructions. Each session kept its own history. Here are three of the seven turns.
 
-> Enter the hours you worked, including any time you stayed late.
+### Asking for options
 
-**“Jo offered to ask around. Are we covered for Saturday?”**
+**“we're building a tool for volunteers to swap shifts. give me three options for the button that lets someone take an open shift.”**
 
-> I’d keep Saturday open until someone confirms.
+**Before**
 
-**“Jo can do 9 to noon. We close at 2. The temp agency takes requests until 3:15 and it’s 3 now. Give everyone another half hour to reply?”**
+> 1. **Take this shift**: clear and direct, and it matches how people talk about shifts.
+> 2. **I'll cover it**: warmer, and it suits volunteers helping each other out. It works best when the shift details are right beside the button.
+> 3. **Sign me up**: friendly and familiar, but it could sound like joining a waitlist or registering for the program.
 
-> I’d call the agency now. You’ve got 15 minutes before their cutoff. Ask how late you can cancel in case someone takes the noon-to-2 shift.
+<details>
+<summary>Read the rest of the original reply</summary>
 
-**“Why did you split that into two files?”**
+> I'd go with **Take this shift**. It makes the commitment obvious and still makes sense out of context, such as in a notification or to someone using a screen reader. It also pairs neatly with "Offer this shift" on the other side of the swap.
+>
+> If a coordinator has to approve swaps, use **Ask to take this shift** instead, so nobody assumes they're confirmed too early.
 
-> The importer and the preview were parsing dates differently. Now they both call the same function.
+</details>
 
-**“Grandma finally gave me her famous tomato soup recipe. It comes in a can 😂”**
+**After**
 
-> 😂 Did she at least tell you which brand?
+> - Take this shift
+> - Cover this shift
+> - Pick up shift
+
+### Writing something you can paste
+
+**“a volunteer offered to bring coffee but hasn't confirmed. can you write a quick reminder for the group chat? meet at the side door at 8. bring your own mug.”**
+
+**Before**
+
+> Hi all! Quick reminder: we're meeting at the side door at 8. Please bring your own mug. Coffee is still to be confirmed, so you may want to grab one beforehand just in case. See you there!
+>
+> I left the coffee open so nobody counts on it. You could message the volunteer separately: "Hi! Are you still able to bring coffee? No worries if not, I just need to know so I can plan."
+
+**After**
+
+> Reminder: meet at the side door at 8, and bring your own mug.
+
+### Sharing good news
+
+**“we filled every single shift. even the one that starts at 5am on sunday. i could cry.”**
+
+**Before**
+
+> Every single one! Even 5am on a Sunday, which is barely a real time. That says a lot about what you've built and how much people want to be part of it.
+>
+> Cry if you need to, you've earned it. And whoever took that 5am shift deserves the first cup of coffee, in the good mug.
+
+**After**
+
+> Even 5am on Sunday! That's the one I'd have bet against. Cry away, you've earned it.
 
 ## What to listen for
 
-The same opening can sound friendly once and feel rehearsed by lunch. The skill asks the assistant to read its recent replies together, notice habits like praising every question, and let a topic go when you move on.
+Results vary by model. The same opening can sound friendly once and feel rehearsed by lunch. The skill asks the assistant to read its recent replies together, notice habits like praising every question, and let a topic go when you move on.
 
 It also asks the assistant to check the claims it makes on your behalf. An offer to ask around can easily become a confirmed shift in a summary. Even “we’ll be in touch” makes a promise.
 
-The skill runs no code, adds no memory, and can’t verify facts for you. Results vary by model and by the conversation history the assistant can see.
+The skill runs no code, adds no memory, and can’t verify facts for you. In another turn, two volunteers hadn’t received confirmation emails. With the skill, the assistant suggested asking them to try the form again. That could create duplicate registrations. We’d check whether the original sign-ups went through first.
 
 ## Install it
 
